@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MemX · Slogan + Moving Questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --appbar:#181818;--ink:#EDEDED;--muted:#7A7A7A;--sec:#B0B0B0;
+  --teal:#2FC7D4;--teal-dim:#1e6f78;
+  --g1:#0066FF;--g2:#0099EE;--g3:#00CCDD;--g4:#00E5CC;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:radial-gradient(900px 500px at 50% -10%,#161616,#0b0b0b 70%);color:var(--ink);
+  min-height:100vh;padding:38px 24px 90px}
+.head{max-width:1180px;margin:0 auto 34px}
+.head h1{font-size:24px;font-weight:800;letter-spacing:-.4px}
+.head p{color:var(--muted);margin-top:8px;font-size:13.5px;line-height:1.6;max-width:720px}
+.grid{max-width:1180px;margin:0 auto;display:flex;gap:56px;justify-content:center;flex-wrap:wrap}
+.cell{width:326px}
+.cap{margin-bottom:16px;text-align:center}
+.cap .kicker{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.cap .name{font-weight:700;font-size:17px;margin-top:5px}
+.cap .why{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:8px}
+
+.phone{width:326px;height:690px;border-radius:48px;background:linear-gradient(160deg,#26262b,#0d0d10);
+  padding:11px;box-shadow:0 44px 90px -34px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04),inset 0 0 0 1px rgba(255,255,255,.05);position:relative}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  background:radial-gradient(120% 90% at 50% 28%,#1b1b1b,var(--appbar) 74%)}
+.notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:118px;height:26px;background:#050506;border-radius:16px;z-index:40}
+.statusbar{position:absolute;top:19px;left:0;right:0;display:flex;justify-content:space-between;padding:0 28px;font-size:12px;font-weight:600;color:#cfd0d4;z-index:39}
+.wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 32px;text-align:center;position:relative;z-index:5}
+.cta{position:absolute;left:26px;right:26px;bottom:30px;z-index:20}
+.btn{width:100%;height:54px;border-radius:30px;border:none;font-family:inherit;font-weight:600;font-size:16px;cursor:pointer;background:#fff;color:#181818}
+.tiny{font-size:11px;color:var(--muted);margin-top:13px;text-align:center;opacity:.85}
+
+.slogan{font-size:30px;font-weight:800;line-height:1.18;letter-spacing:-.5px;color:#fff}
+.slogan .ask{color:var(--teal)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.rise{opacity:0;animation:fadeUp .8s ease forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.45s}.d3{animation-delay:.75s}.d4{animation-delay:1.05s}
+@keyframes float{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+@keyframes haloBreath{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:.92;transform:translateX(-50%) scale(1.12)}}
+.logowrap{position:relative;display:flex;justify-content:center;margin-bottom:26px}
+.logohalo{position:absolute;top:-24px;left:50%;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,180,220,.40),rgba(0,120,255,.12) 45%,transparent 66%);
+  filter:blur(4px);animation:haloBreath 3.2s ease-in-out infinite;z-index:0}
+.logo{width:58px;height:58px;position:relative;z-index:2;animation:float 4s ease-in-out infinite}
+/* translucent neural video background */
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  opacity:.11;filter:blur(1.5px) saturate(1.1);pointer-events:none}
+.veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 26%, rgba(20,20,20,.30), rgba(18,18,18,.86) 72%)}
+
+/* ===== A · Typewriter (asking) ===== */
+.askline{margin-top:30px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px}
+.qmark{color:var(--teal);font-size:22px;font-weight:800;filter:drop-shadow(0 0 8px rgba(0,204,221,.5))}
+.typed{font-size:19px;font-weight:600;color:var(--teal);text-align:left;
+  text-shadow:0 0 16px rgba(0,204,221,.35)}
+.caret{display:inline-block;width:2px;height:20px;background:var(--teal);vertical-align:-3px;margin-left:2px;
+  animation:blink 1s step-end infinite;box-shadow:0 0 8px var(--teal)}
+@keyframes blink{50%{opacity:0}}
+
+/* ===== B · Floating question bubbles ===== */
+.floatfield{position:absolute;inset:0;overflow:hidden;z-index:1}
+.qbub{position:absolute;left:50%;padding:9px 14px;border-radius:16px;font-size:13px;font-weight:500;
+  color:#dbeef2;background:rgba(24,30,32,.7);border:1px solid rgba(0,204,221,.35);white-space:nowrap;
+  box-shadow:0 6px 20px -10px rgba(0,0,0,.7),0 0 18px -6px rgba(0,204,221,.25);
+  opacity:0;transform:translateX(-50%)}
+.qbub b{color:var(--teal)}
+@keyframes floatUp{
+  0%{opacity:0;transform:translate(var(--dx),90px) scale(.92)}
+  18%{opacity:1}
+  82%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),-70px) scale(1)}
+}
+.wrap.topalign{justify-content:flex-start;padding-top:76px}
+
+/* ===== C · Rotating question ===== */
+.rotq{margin-top:28px;height:80px;display:flex;align-items:center;justify-content:center}
+.rotq .q{font-size:21px;font-weight:700;line-height:1.35;color:var(--teal);max-width:250px;
+  text-shadow:0 0 18px rgba(0,204,221,.35);transition:opacity .4s,transform .4s}
+.rotq .q .quote{opacity:.5}
+</style>
+</head>
+<body>
+<!-- shared MemX logo (defined once, reused via <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconGradient" x1="16" y1="256" x2="496" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0066FF"/><stop offset="35%" stop-color="#0099EE"/>
+      <stop offset="70%" stop-color="#00CCDD"/><stop offset="100%" stop-color="#00E5CC"/>
+    </linearGradient>
+    <mask id="nodeMask"><rect width="512" height="512" fill="white"/>
+      <circle cx="110" cy="193" r="8.5" fill="black"/><circle cx="149" cy="199" r="6.5" fill="black"/>
+      <circle cx="75" cy="212" r="8.7" fill="black"/><circle cx="62" cy="257" r="6.8" fill="black"/>
+      <circle cx="117" cy="301" r="8.7" fill="black"/></mask>
+  </defs>
+  <symbol id="memxLogo" viewBox="0 0 512 512">
+    <path d="M189 161 C190.7 162.6 192.4 164.3 194 166 C195.2 167 196.3 168.1 197.5 169.1 C207.8 178 217.6 187.5 227.2 197.2 C231.4 201.5 235.7 205.6 240.4 209.4 C243.4 212.4 244.3 215.3 244.4 219.4 C244.3 222.7 244 224 242.4 227 C239.2 229.7 237.2 230.1 233 230 C227.9 227.5 224.3 224.7 220.3 220.6 C219.8 220.1 219.3 219.6 218.8 219.1 C217.2 217.4 215.6 215.8 214.1 214.2 C212 212.1 209.9 209.9 207.8 207.8 C207.3 207.3 206.8 206.8 206.3 206.2 C202.9 202.8 199.3 199.6 195.6 196.4 C193.5 194.6 191.6 192.6 189.6 190.5 C185.8 186.6 181.8 183.5 177.3 180.6 C175.4 179.3 173.6 177.9 171.8 176.4 C155.5 164.9 131.3 160.5 112 163.6 C108.3 164.3 104.6 165.1 101 166 C100.1 166.2 99.2 166.4 98.3 166.6 C81.5 171 65.1 182.8 54.9 196.8 C54.4 197.5 53.8 198.2 53.3 198.9 C40.1 217.1 35.8 238.5 38.4 260.6 C43.2 284.1 58.1 303.2 77.1 317.2 C95.3 328.7 118.8 331.4 139.5 327.2 C151 324.4 161.8 318.2 171 311 C171.9 310.3 172.9 309.6 173.8 308.9 C176.3 306.7 178.7 304.4 181 302 C197.3 285.7 213.7 269.3 230 253 C222.6 251.9 215.5 251.9 208 252 C206.9 252 205.8 252 204.7 252 C192.4 252.3 182.2 258.3 171.5 263.8 C168.7 265.2 165.9 266.2 163 267.3 C134.5 278.1 134.5 278.1 126.8 292 C126 294 126 294 127 297 C127.4 301.5 127.7 304.7 125.1 308.5 C121.5 311.4 119.7 312 115.2 311.7 C111.8 310.6 110.1 308.8 108 305.9 C106.4 303 106.2 301.3 107 298 C109.8 293.6 109.8 293.6 112 292 C113.1 291.8 114.2 291.5 115.4 291.2 C120 289.7 121.3 287.3 123.4 283.2 C131.2 270.3 144.8 264.2 159 260 C146.8 253 132.1 249.5 118 252 C113.9 253.8 110.6 256.3 107 259 C95.7 266.1 83.5 266.6 70.5 264.4 C68 264 68 264 66 265 C62.6 265.4 62.6 265.4 59 265 C56.1 262.5 55.2 260.8 54.4 257.1 C55.2 252.8 56.8 250.9 60 248 C63 247.2 63 247.2 66 248 C68.1 249.8 69.4 251.6 71 254 C71 254.7 71 255.3 71 256 C74 256.4 77 256.7 80 257 C80.9 257.1 81.8 257.2 82.8 257.3 C92 257.9 98.3 254.5 106 250 C106.7 247.3 104.7 245.4 102.7 244.1 C98.4 240.5 94.7 236.5 91 232.4 C82.9 223.3 82.9 223.3 78.7 222.7 C77.9 222.8 77.2 222.9 76.5 223 C73.1 223.2 71.3 223 68.5 220.9 C65.5 217.4 65 215.6 65 211 C65.8 207.3 66.8 206.1 69.7 203.6 C73.8 201.6 75.6 201.7 80 203 C83.7 205.7 84.8 207.2 85.8 211.7 C85.9 213.5 86 215.2 86 217 C87.5 218.4 87.5 218.4 89.5 220.1 C92.5 222.7 95.3 225.3 98 228.1 C98.7 228.8 99.4 229.5 100 230.2 C101.4 231.6 102.7 233 104.1 234.4 C110.4 240.9 115.6 243.3 124.7 243.4 C125.6 243.4 126.5 243.4 127.5 243.4 C140.9 243.8 154.5 246 165.7 253.9 C168 255 168 255 170.8 254.4 C172.6 253.7 174.4 252.8 176.2 252.1 C180.2 250.4 183.6 248.7 187 246 C184.8 243.5 182.6 241.1 180.4 238.7 C178 236 178 236 176.4 233.4 C173.2 230.2 170.3 230.2 166 230 C165.2 229.9 164.5 229.9 163.7 229.8 C161.2 229.7 158.7 229.6 156.2 229.4 C153.8 229.3 151.3 229.2 148.9 229 C147.3 228.9 145.8 228.8 144.3 228.8 C137.3 228.4 131.2 225.9 126.4 220.6 C124.6 218.8 123 216.8 121.2 215 C117 210.3 117 210.3 117 208 C115.4 208.3 114.5 207.8 114.5 206.1 C112.5 203.2 110.3 203.3 107 202.6 C103.7 201.6 102.6 199.9 101 197 C100.4 193.5 100.4 193.5 101 190 C104 186 107 183.8 112 183 C115.9 184.2 117.6 185.4 119.9 188.7 C121 192 121 192 120.3 195.9 C119.9 198.4 119.8 199.6 120.9 201.9 C122.5 204.1 124.2 206 126 208 C126.7 208.9 127.5 209.8 128.3 210.7 C136 219.6 136 219.6 141.8 220.4 C146.5 220.8 151.3 221 156 221.4 C159 221.6 162 221.8 165 222 C163.9 220.7 162.8 219.5 161.7 218.2 C161.1 217.5 160.5 216.8 159.9 216.1 C155 210.6 151.2 207.8 144 206 C141.7 202.5 141.5 201.1 142 197 C143.6 194.1 143.6 194.1 146 192 C149.5 191.5 151.8 191.3 154.9 193.1 C156 195 156 195 156 198 C156.8 204.2 162.6 208.1 166.9 212.1 C174.2 219 180.9 226.1 186.7 234.3 C190.7 239 195.1 241.4 201 243 C203.6 243.2 206.1 243.4 208.6 243.4 C210.9 243.4 213.1 243.5 215.4 243.5 C217.7 243.5 220 243.6 222.2 243.6 C234.8 243.8 243.1 240.4 252.2 231.6 C253.2 230.8 254.1 229.9 255.1 229 C257.1 226.9 259 224.8 260.9 222.6 C266.3 216.4 272.1 210.7 277.9 205 C279.9 202.9 282 200.9 284 198.9 C296.3 186.6 296.3 186.6 303 181 C309.5 175.5 309.5 175.5 312.4 172.6 C333.4 151.6 360.7 139.9 390.4 139.8 C420.3 140 445.8 150.7 467 172 C470.1 175.6 473.1 179.2 476 183 C476.6 183.7 477.1 184.4 477.7 185.1 C495.2 207.3 498.6 236.4 495.5 263.8 C492.6 284.2 483.6 300.9 471 317 C470.3 317.9 469.7 318.7 469 319.6 C467.2 321.8 465.4 323.5 463.3 325.2 C459.5 328.5 456 332 452.5 335.6 C449.8 338.2 447 340.7 444.1 343.1 C440.7 346.1 437.5 349.2 434.2 352.3 C432.8 353.6 431.4 354.9 430 356.2 C429.3 356.9 428.6 357.5 427.9 358.2 C425.2 360.7 422.5 363.3 419.7 365.9 C418.8 366.7 418 367.4 417.1 368.2 C415 370 415 370 412 371 C408 367.4 410.5 361.4 409.9 356.7 C409.9 354.4 410 352.2 410 350 C409.2 350.2 408.5 350.3 407.7 350.5 C383.7 353.9 359.8 349.3 339 337 C338.4 336.7 337.8 336.3 337.2 336 C321.9 327.2 310 314.1 297.7 301.7 C293 296.9 288.1 292.4 283 288 C281.7 286.9 280.5 285.8 279.2 284.7 C278 283.7 276.8 282.7 275.6 281.6 C269.1 276.1 269.1 276.1 268 275 C267.8 271.6 267.8 271.6 268 268 C273.4 264.4 280.4 264.5 286.7 265.7 C294.5 267.5 300.4 271.8 305.8 277.5 C306.5 278.1 307.1 278.7 307.7 279.4 C309.6 281.3 311.6 283.3 313.5 285.3 C316 287.9 318.6 290.5 321.2 293.1 C321.8 293.7 322.4 294.4 323 295 C329.4 301.5 336 307.3 343.7 312.2 C344 312.5 344 312.5 345.6 313.5 C347.4 314.7 349.2 315.8 351 317 C351.8 317.5 352.6 318.1 353.4 318.6 C363.3 323.9 374.9 326.9 386 327 C386.9 327 387.7 327.1 388.6 327.1 C412.2 327.8 432.2 319.9 449.5 303.6 C460.4 292.9 467.6 280 471 265 C471.1 264.6 471.1 264.6 471.6 262.7 C476.5 242.9 471.3 222.8 462 205.1 C460.5 203.5 462 200.1 459 201 C456.3 197.9 454.2 194.4 451.7 191.3 C438.5 174.5 417.6 166.5 397 164 C378.8 162.2 361.6 166.8 346 176 C345 176.6 344 177.2 342.9 177.8 C332.5 184 324.5 192.4 316.3 201.3 C310.7 207.3 304.9 213.2 299.1 219.1 C298.2 219.9 297.3 220.8 296.4 221.7 C292.1 226 287.8 230.2 283.2 234.1 C275.3 240.9 267.8 248.1 260.5 255.5 C259.5 256.5 258.5 257.5 257.6 258.4 C253.5 262.5 249.5 266.6 245.4 270.7 C242.9 273.2 240.4 275.7 237.9 278.3 C236.5 279.7 235.1 281.1 233.7 282.5 C230.9 284.6 229 289.1 225 289 C224.8 289.6 224.5 290.1 224.3 290.7 C222.6 293.7 220.5 295.6 218 298 C217.2 298.8 216.4 299.7 215.5 300.6 C213.1 302.9 210.6 304.9 208 307 C206.3 308.6 204.6 310.3 203 312 C202.2 312.8 201.5 313.5 200.7 314.3 C198.8 316.2 197 318 195.1 319.9 C187.4 327.9 179.8 333.8 170 339 C169 339.6 168 340.1 166.9 340.7 C144.7 352.5 118.3 355.8 94 349 C92.8 348.7 91.5 348.3 90.3 348 C64.1 340 42.2 321.8 28.4 298.2 C21.1 284.5 16.8 270.5 16 255 C16 254.3 15.9 253.6 15.9 252.9 C15.2 238.8 16.1 222.9 22.1 209.9 C23 208 23 208 23.8 204.6 C29.8 186.4 45.1 170.4 60 159 C60.3 158.8 60.3 158.8 61.8 157.5 C98.1 129.9 153.5 135.3 189 161 Z" fill="url(#iconGradient)" mask="url(#nodeMask)"/>
+    <circle cx="349" cy="244.5" r="10" fill="url(#iconGradient)"/><circle cx="390" cy="244.5" r="10" fill="url(#iconGradient)"/>
+    <circle cx="431" cy="244.5" r="10" fill="url(#iconGradient)"/><circle cx="110" cy="193" r="9.5" fill="url(#iconGradient)"/>
+    <circle cx="149" cy="199" r="7.5" fill="url(#iconGradient)"/><circle cx="75" cy="212" r="9.7" fill="url(#iconGradient)"/>
+    <circle cx="62" cy="257" r="7.8" fill="url(#iconGradient)"/><circle cx="117" cy="301" r="9.7" fill="url(#iconGradient)"/>
+  </symbol>
+</svg>
+<div class="head">
+  <h1>Logo + slogan + moving questions <span style="color:var(--muted);font-weight:500">— translucent neural background, no “Welcome to MemX”</span></h1>
+  <p>Your slogan is the hero, logo above it. “<b>Start asking.</b>” flows into the real questions a user would ask — animated three ways. A faint neural animation (your downloaded clip, compressed 4.7 MB → 159 KB) plays translucently in the black background. Pick the motion you like.</p>
+</div>
+
+<div class="grid">
+
+  <!-- A · TYPEWRITER -->
+  <div class="cell">
+    <div class="cap"><div class="kicker">Option A</div><div class="name">Typewriter — you’re asking</div>
+      <div class="why">A question types itself out, erases, and the next one asks. Literally performs “start asking.”</div></div>
+    <div class="phone"><div class="screen">
+      <video class="bgvid" autoplay muted loop playsinline preload="auto"><source src="welcome-bg.mp4" type="video/mp4"></video>
+      <div class="veil"></div>
+      <div class="notch"></div><div class="statusbar"><span>1:30</span><span>􀙇 􀛨 100%</span></div>
+      <div class="wrap">
+        <div class="logowrap rise d1"><div class="logohalo"></div><svg class="logo"><use href="#memxLogo"/></svg></div>
+        <div class="slogan rise d2">Stop remembering.<br><span class="ask">Start asking.</span></div>
+        <div class="askline rise d2">
+          <span class="qmark">“</span>
+          <span class="typed"><span id="typeA"></span><span class="caret"></span></span>
+        </div>
+      </div>
+      <div class="cta rise d3"><button class="btn">Get Started</button><div class="tiny">Free · No card needed</div></div>
+    </div></div>
+  </div>
+
+  <!-- B · FLOATING BUBBLES -->
+  <div class="cell">
+    <div class="cap"><div class="kicker">Option B</div><div class="name">Floating questions</div>
+      <div class="why">Real questions drift up the screen behind the slogan — a living stream of what people ask.</div></div>
+    <div class="phone"><div class="screen">
+      <video class="bgvid" autoplay muted loop playsinline preload="auto"><source src="welcome-bg.mp4" type="video/mp4"></video>
+      <div class="veil"></div>
+      <div class="notch"></div><div class="statusbar"><span>1:30</span><span>􀙇 􀛨 100%</span></div>
+      <div class="floatfield">
+        <div class="qbub" style="--dx:-52px;animation:floatUp 8s ease-in-out infinite;animation-delay:0s;top:66%">Where’s my <b>wifi password</b>?</div>
+        <div class="qbub" style="--dx:48px;animation:floatUp 8s ease-in-out infinite;animation-delay:2s;top:66%">When’s my <b>electricity bill</b> due?</div>
+        <div class="qbub" style="--dx:-36px;animation:floatUp 8s ease-in-out infinite;animation-delay:4s;top:66%">What did the <b>doctor</b> prescribe?</div>
+        <div class="qbub" style="--dx:44px;animation:floatUp 8s ease-in-out infinite;animation-delay:6s;top:66%">Where’s the <b>rent receipt</b>?</div>
+      </div>
+      <div class="wrap topalign">
+        <div class="logowrap rise d1"><div class="logohalo"></div><svg class="logo"><use href="#memxLogo"/></svg></div>
+        <div class="slogan rise d2" style="text-shadow:0 6px 30px rgba(0,0,0,.9)">Stop remembering.<br><span class="ask">Start asking.</span></div>
+      </div>
+      <div class="cta rise d3"><button class="btn">Get Started</button><div class="tiny">Free · No card needed</div></div>
+    </div></div>
+  </div>
+
+  <!-- C · ROTATING QUESTION -->
+  <div class="cell">
+    <div class="cap"><div class="kicker">Option C</div><div class="name">Rotating question</div>
+      <div class="why">Slogan up top; one full question at a time swaps in, calm and readable.</div></div>
+    <div class="phone"><div class="screen">
+      <video class="bgvid" autoplay muted loop playsinline preload="auto"><source src="welcome-bg.mp4" type="video/mp4"></video>
+      <div class="veil"></div>
+      <div class="notch"></div><div class="statusbar"><span>1:30</span><span>􀙇 􀛨 100%</span></div>
+      <div class="wrap">
+        <div class="logowrap rise d1"><div class="logohalo"></div><svg class="logo"><use href="#memxLogo"/></svg></div>
+        <div class="slogan rise d2">Stop remembering.<br><span class="ask">Start asking.</span></div>
+        <div class="rotq rise d2"><div class="q" id="rotC"><span class="quote">“</span>Where did I save my wifi password?<span class="quote">”</span></div></div>
+      </div>
+      <div class="cta rise d3"><button class="btn">Get Started</button><div class="tiny">Free · No card needed</div></div>
+    </div></div>
+  </div>
+
+</div>
+
+<script>
+const QS=[
+  "Where did I save my wifi password?",
+  "When's my electricity bill due?",
+  "What did the doctor prescribe?",
+  "Where's the rent receipt?",
+  "What's my passport number?",
+  "When does mom's flight land?"
+];
+
+// A — typewriter
+(function(){
+  const el=document.getElementById('typeA'); if(!el)return;
+  let qi=0,ci=0,dir=1;
+  function tick(){
+    const q=QS[qi];
+    el.textContent=q.slice(0,ci);
+    if(dir>0){ ci++; if(ci>q.length){ dir=-1; return setTimeout(tick,1300);} return setTimeout(tick,55);}
+    else{ ci--; if(ci<0){ dir=1; ci=0; qi=(qi+1)%QS.length; return setTimeout(tick,220);} return setTimeout(tick,28);}
+  }
+  tick();
+})();
+
+// C — rotating full question
+(function(){
+  const el=document.getElementById('rotC'); if(!el)return;
+  let i=0;
+  setInterval(()=>{
+    i=(i+1)%QS.length;
+    el.style.opacity='0'; el.style.transform='translateY(-8px)';
+    setTimeout(()=>{ el.innerHTML='<span class="quote">“</span>'+QS[i]+'<span class="quote">”</span>';
+      el.style.opacity='1'; el.style.transform='translateY(0)'; },420);
+  },2400);
+})();
+</script>
+</body>
+</html>
